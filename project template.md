@@ -20,12 +20,29 @@ Report
 3. What insights did you or do you want to discover?/ What Solutions do you want to offer? Do People even need these solutions?
 > Don’t just say “dashboard done.”
 > Share the “aha!” moments, they matter more that the visuals
-Seasonality and trend results show the best times to stock up
-The regional comparison points to where support is needed
-Price gaps between markets show areas of highest need
-Seasonal patterns inform when to buy, store and sell
-The comparison with KNBS inflation data tests that link
 
+1 Business question:	How many commodities, markets and observations are covered?
+    Visualization: KPI Cards
+    Required Dataset columns-(commodity, market, date)
+
+2	Business question:	How have food prices changed over time?
+    Visualization: Food Price Trend Line
+    Required Dataset Columns-(date, price, commodity, unit, pricetype)
+
+    
+
+3	Business question:	Which commodities have experienced the largest price increases?
+	
+    Visualization:commodity  comparison chart
+    Required Dataset Columns (date, commodity, price, unit, pricetype)
+
+4	Business question:	Which commodities are currently the most expensive?
+
+	Visualization:Ranking bar chart
+    Required Columns-(commodity, price, unit, date, pricetype)
+5	Business question: Durind which months do food prices tend to to be highest?
+    Visualization: Monthly Seasonal Heatmap
+    Required Dataset Columns-date, price, commodity ,unit price type
 
 
 

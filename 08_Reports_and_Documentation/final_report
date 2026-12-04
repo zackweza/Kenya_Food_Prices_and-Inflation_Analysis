@@ -1,0 +1,368 @@
+# KENYA FOOD PRICES AND INFLATION ANALYSIS
+
+**A Data Analytics and Business Intelligence Project**
+
+**Author:** Zack Wekesa  
+**Dataset Source:** World Food Programme (WFP), Humanitarian Data Exchange (HDX)  
+**Geographical Scope:** Kenya  
+**Main Analytical Period:** 2015–2026  
+**Currency:** Kenyan Shillings (KES)
+
+---
+
+# 1. Executive Summary
+
+Food prices play an important role in household expenditure, food security, and economic activity. Understanding how food prices vary across commodities and markets is essential for identifying market patterns and supporting evidence-based decision-making.
+
+This project, titled *Kenya Food Prices and Inflation Analysis*, examines historical food price observations collected across Kenyan markets by the World Food Programme (WFP).
+
+The project uses Microsoft Excel, MySQL, Python, and business intelligence technologies to organise, validate, analyse, and communicate food price information.
+
+The dataset contains 29,298 observations covering 227 markets and 51 commodities. The recorded observations span from 15 January 2006 to 15 October 2026, with 2015–2026 selected as the main analytical period.
+
+The analysis examines commodity-level price differences, market-level variations, annual price patterns, retail and wholesale observations, and unusual price records.
+
+The project aims to transform historical market price data into meaningful analytical insights that can support food market monitoring and informed decision-making.
+
+# 2. Introduction and Background
+
+Food prices are an important economic indicator because they influence purchasing decisions, household expenditure, and the operations of food markets.
+
+In Kenya, food commodities are traded across different markets, with prices varying according to commodity type, location, measurement unit, market conditions, and price category.
+
+Analysing historical food price information can help identify differences between markets, understand commodity price patterns, and examine changes in recorded prices over time.
+
+This project applies data analytics and business intelligence techniques to historical food price observations collected across Kenya.
+
+The project focuses on transforming the available dataset into structured information that can be interpreted and communicated through analytical reports and visualisations.
+
+# 3. Problem Statement
+
+Historical food price datasets contain valuable information, but their size and structure can make it difficult to identify meaningful patterns without systematic analysis.
+
+Differences in commodities, measurement units, markets, observation periods, and price types also create challenges when comparing recorded prices.
+
+Without appropriate data preparation, validation, and analytical methods, comparisons may produce misleading conclusions.
+
+This project addresses these challenges by organising and analysing historical food price observations to investigate commodity-level price differences, market variations, and changes in recorded prices over time.
+
+# 4. Project Objectives
+
+## 4.1 General Objective
+
+To analyse historical food price patterns across Kenyan markets using data analytics and business intelligence techniques to generate meaningful insights for evidence-based decision-making.
+
+## 4.2 Specific Objectives
+
+1. Examine the structure, coverage, and quality of the food price dataset.
+2. Identify commodities with relatively high average recorded prices.
+3. Examine commodities with the highest recorded price observations.
+4. Investigate differences in recorded food prices across markets.
+5. Analyse historical price patterns over time.
+6. Compare recorded retail and wholesale prices.
+7. Identify unusual price observations and outliers.
+8. Communicate analytical findings through reports and visualisations.
+
+# 5. Dataset Description
+
+## 5.1 Data Source
+
+The project uses the World Food Programme (WFP) Food Prices dataset for Kenya, accessed through the Humanitarian Data Exchange (HDX).
+
+The dataset contains historical food price observations recorded across different Kenyan markets.
+
+## 5.2 Dataset Overview
+
+| Dataset characteristic | Description |
+|---|---|
+| Total observations | 29,298 |
+| Number of markets | 227 |
+| Number of commodities | 51 |
+| Currency | Kenyan Shillings (KES) |
+| Earliest observation | 15 January 2006 |
+| Latest observation | 15 October 2026 |
+| Main analytical period | 2015–2026 |
+
+## 5.3 Main Dataset Variables
+
+The dataset contains variables including:
+
+- Date of observation
+- Administrative regions
+- Market names and identifiers
+- Geographic coordinates
+- Commodity categories
+- Commodity names and identifiers
+- Units of measurement
+- Price types
+- Currency
+- Recorded prices
+- US dollar price values
+- Year of observation
+- Location imputation indicator
+
+These variables provide the foundation for examining food price patterns across commodities, markets, and time.
+
+# 6. Data Preparation and Quality Assessment
+
+Data preparation was an important stage of the project because reliable analysis depends on the quality and consistency of the underlying dataset.
+
+The original raw dataset was preserved, while separate working copies were used for preparation and analysis.
+
+The preparation and validation process included:
+
+- Examining dataset structure and dimensions.
+- Checking missing values in important analytical fields.
+- Assessing price values for invalid or non-positive records.
+- Checking for complete duplicate records.
+- Verifying date fields and year consistency.
+- Examining currency consistency.
+- Reviewing price types and measurement units.
+- Investigating unusual price observations.
+
+## 6.1 Data Validation Results
+
+The SQL validation process confirmed the following:
+
+| Validation check | Result |
+|---|---:|
+| Total observations | 29,298 |
+| Distinct markets | 227 |
+| Distinct commodities | 51 |
+| Missing dates | 0 |
+| Missing market values | 0 |
+| Missing commodity values | 0 |
+| Missing units | 0 |
+| Missing prices | 0 |
+| Missing currency values | 0 |
+| Non-positive price records | 0 |
+| Complete duplicate records | 0 |
+| Recorded currency | KES |
+
+The date validation also confirmed that the earliest observation was 15 January 2006 and the latest was 15 October 2026.
+
+These checks provided confidence in the completeness of the principal fields used in the analysis.
+
+# 7. Analytical Methodology
+
+The project followed a structured analytical workflow involving data preparation, validation, statistical analysis, database querying, and visualisation.
+
+## 7.1 Microsoft Excel
+
+Excel was used for initial data exploration, preparation, and analytical work.
+
+It provided an environment for examining the dataset, organising information, and calculating descriptive summaries.
+
+## 7.2 MySQL
+
+MySQL was used to store, manage, validate, and analyse the food price dataset.
+
+The database was named `kenya_food_prices_analysis`, with the main analytical table named `food_prices`.
+
+Six main business questions guided the SQL analysis:
+
+1. What is the overall coverage of the dataset?
+2. Which commodities have the highest average recorded prices?
+3. Which commodities have the highest maximum recorded prices?
+4. How do average recorded food prices differ across markets?
+5. How have food prices changed over time?
+6. How do recorded retail and wholesale prices compare?
+
+SQL aggregation, grouping, filtering, and statistical functions were used to answer these questions.
+
+## 7.3 Python
+
+Python was used for more detailed data analysis and statistical investigation.
+
+The analysis included:
+
+- Dataset exploration and structure assessment.
+- Data cleaning and quality checks.
+- Measurement unit consistency assessment.
+- Price distribution analysis.
+- Price classification.
+- Interquartile Range (IQR) outlier detection.
+- Analysis of commodities contributing to outliers.
+- Investigation of outlier concentration across markets.
+- Monthly retail price analysis for selected essential commodities.
+
+Jupyter Notebook was used as the interactive environment for developing and documenting the Python analysis.
+
+## 7.4 Tableau
+
+Tableau is planned as the business intelligence and visualisation component of the project.
+
+The intended dashboard will communicate important indicators and food price patterns through interactive visualisations.
+
+The final dashboard findings will be incorporated into this report after implementation and validation.
+
+# 8. Analysis and Findings
+
+## 8.1 Overall Dataset Coverage
+
+The dataset contains 29,298 food price observations from 227 markets and 51 commodities.
+
+The complete historical dataset spans January 2006 to October 2026.
+
+The main analytical period selected for the project is 2015–2026.
+
+This coverage provides a substantial historical foundation for examining recorded food price patterns across different markets and commodities.
+
+## 8.2 Commodity Average Price Analysis
+
+The SQL analysis identified the following commodities among the highest average recorded prices for the examined 90 kg measurement category.
+
+| Commodity | Observations | Average price (KES) |
+|---|---:|---:|
+| Yellow beans | 382 | 10,753.01 |
+| Dolichos beans | 253 | 10,186.28 |
+| Mung beans | 56 | 9,872.07 |
+| Rosecoco beans | 2,702 | 9,301.23 |
+| Cowpeas | 257 | 8,555.87 |
+
+Yellow beans recorded the highest average price among these five commodities, while cowpeas recorded the lowest.
+
+Rosecoco beans had the largest number of observations among the five, providing a broader observation base than the other listed commodities.
+
+These results describe the selected commodity and measurement category and should not be generalised to commodities measured in different units.
+
+## 8.3 Highest Recorded Price Analysis
+
+The analysis also examined the highest individual recorded prices for selected commodities.
+
+| Commodity | Maximum recorded price (KES) | Observations |
+|---|---:|---:|
+| Rosecoco beans | 19,800.00 | 272 |
+| Yellow beans | 18,900.00 | 382 |
+| Cowpeas | 18,000.00 | 257 |
+| Dolichos beans | 17,100.00 | 253 |
+
+Rosecoco beans recorded the highest maximum price among the four commodities examined.
+
+A maximum recorded price represents the highest observation in the dataset for the selected group. It does not necessarily represent the typical market price or demonstrate a sustained increase in prices.
+
+## 8.4 Market-Level Price Analysis
+
+The SQL market analysis identified the following markets among those with the highest average recorded prices.
+
+| Market | Administrative area | Observations | Average price (KES) |
+|---|---|---:|---:|
+| Kibuye | Kisumu, Nyanza | 339 | 5,970.31 |
+| Wakulima | Nakuru, Rift Valley | 450 | 5,500.59 |
+| Takaba | Mandera, North Eastern | 198 | 5,374.88 |
+| Kitengela | Kajiado, Nairobi | 366 | 4,956.40 |
+
+Kibuye recorded the highest average among these four markets.
+
+However, these averages combine observations from different commodities. Therefore, they should not be interpreted as direct comparisons of the cost of an identical food basket across markets.
+
+## 8.5 Annual Food Price Trends
+
+The historical price analysis was structured to examine individual commodities separately by year, measurement unit, and price type.
+
+This approach reduces the risk of combining unrelated commodities, units, or retail and wholesale observations into a single average.
+
+The analysis provides a framework for examining recorded annual price patterns between 2015 and 2026.
+
+Results with very few observations require caution because they may not adequately represent wider market conditions.
+
+Detailed trend interpretation and visualisations will be added after the annual results have been fully reviewed.
+
+## 8.6 Retail and Wholesale Price Comparison
+
+The SQL analysis produced the following summary:
+
+| Price type | Observations | Average price (KES) | Minimum (KES) | Maximum (KES) |
+|---|---:|---:|---:|---:|
+| Wholesale | 9,401 | 3,678.62 | 10.00 | 19,800.00 |
+| Retail | 19,897 | 136.60 | 5.00 | 900.00 |
+
+Retail observations accounted for approximately 67.91% of the dataset, while wholesale observations accounted for approximately 32.09%.
+
+The pooled averages combine different commodities and measurement units. Consequently, the difference between the retail and wholesale averages should not be interpreted as evidence that wholesale prices are generally higher than retail prices.
+
+A meaningful comparison requires matching the same commodities, units, and relevant observation periods.
+
+## 8.7 Price Distribution and Outlier Analysis
+
+Python was used to investigate food price distributions and identify unusually high or low observations.
+
+The Interquartile Range (IQR) method was applied to identify statistical outliers.
+
+The analysis also examined:
+
+- Price distribution and classification.
+- Commodities contributing to identified outliers.
+- Concentration of outliers across markets.
+- Differences in measurement units and recorded prices.
+
+Statistical outliers indicate observations that differ from the broader distribution. They should not automatically be classified as data errors because some may reflect genuine market conditions.
+
+Detailed numerical results and visualisations will be incorporated into the final version of this section.
+
+## 8.8 Monthly Retail Price Trends for Selected Essential Commodities
+
+The Python analysis also developed a monthly price dataset for selected essential commodities.
+
+The selected basket included beans, vegetable oil, maize, wheat flour, potatoes, maize flour, rice, sugar, and salt.
+
+Retail observations were grouped by commodity and month, using the median of the standardised price variable.
+
+This method supports more consistent examination of monthly price patterns for individual commodities.
+
+The final interpretation and visualisation will be incorporated after the analysis outputs have been reviewed.
+
+# 9. Business Insights and Recommendations
+
+The completed analysis provides several considerations for food market monitoring and evidence-based decision-making.
+
+1. **Commodity-specific monitoring:** Commodities with relatively high recorded prices may warrant closer monitoring, particularly when their prices change significantly over time.
+
+2. **Market-level monitoring:** Differences in recorded market prices suggest the importance of examining individual markets rather than relying only on national averages.
+
+3. **Consistent price comparisons:** Comparisons should use the same commodity, measurement unit, and price type to avoid misleading conclusions.
+
+4. **Observation coverage:** Results should be interpreted alongside the number of available observations, since limited records may not adequately represent a market or commodity.
+
+5. **Outlier investigation:** Unusual price observations should be investigated to distinguish possible data quality issues from genuine market variation.
+
+6. **Improved price monitoring:** Regular analysis of historical and current market prices can support better understanding of food market conditions.
+
+These recommendations concern market price analysis and monitoring. The dataset alone does not establish household food affordability or the causes of price changes.
+
+# 10. Project Limitations
+
+The project has several limitations that should be considered when interpreting its findings.
+
+- The dataset contains recorded market price observations and may not represent every market or transaction in Kenya.
+- Market price observations are not official national Consumer Price Index (CPI) statistics.
+- The analysis does not independently establish the causes of changes in food prices.
+- Different commodities may have different measurement units, making direct comparisons inappropriate without standardisation.
+- Observation frequency may vary across commodities, markets, and years.
+- Pooled market averages may be influenced by the composition of commodities observed in each market.
+- Household food affordability cannot be established without relevant household income, expenditure, or consumption data.
+- The presence of statistical outliers does not necessarily indicate incorrect data.
+
+# 11. Conclusion
+
+The Kenya Food Prices and Inflation Analysis project demonstrates how data analytics and business intelligence techniques can be applied to historical food market data.
+
+Through Excel, MySQL, and Python, the project has examined dataset coverage, commodity price differences, market-level variations, retail and wholesale observations, and unusual price records.
+
+The analysis highlights the importance of using consistent measurement units, separating price types, considering observation coverage, and interpreting results within the limitations of the available data.
+
+The project provides a foundation for further development through interactive Tableau dashboards, a Streamlit application, and additional reporting.
+
+Ultimately, the project aims to make historical food price information more accessible, understandable, and useful for evidence-based food market monitoring and decision-making.
+
+# 12. References
+
+1. World Food Programme (WFP). Food Prices Dataset for Kenya. Accessed through the Humanitarian Data Exchange (HDX).
+2. MySQL Documentation. Database management and SQL querying.
+3. Python Documentation. Data analysis and programming resources.
+4. Pandas Documentation. Data manipulation and analysis.
+5. Tableau Documentation. Data visualisation and dashboard development.
+
+---
+
+**Report Status:** Working Draft — to be updated following completion of Tableau dashboards, Streamlit development, and final project validation.
