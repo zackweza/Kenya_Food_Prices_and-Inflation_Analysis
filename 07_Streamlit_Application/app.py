@@ -309,3 +309,17 @@ st.caption(
     "Kenya Food Prices & Inflation Analysis | "
     "Data Analytics Portfolio | 2026"
 )
+from google.cloud import bigquery
+
+client = bigquery.Client(project="kenya-food-prices-analysis")
+
+query = """
+SELECT commodity, unit, ROUND(AVG(price), 2) AS avg_price
+FROM `kenya-food-prices-analysis.food_prices.market_prices`
+WHERE pricetype = 'Retail'
+GROUP BY commodity, unit
+ORDER BY avg_price DESC
+LIMIT 10
+"""
+
+df = client.query(query).to_dataframe()
