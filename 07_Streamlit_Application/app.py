@@ -337,4 +337,7 @@ def load_retail_summary():
 
 
 retail_summary = load_retail_summary()
+st.divider()
+st.subheader("Highest-Priced Retail Commodities (BigQuery)")
+st.dataframe(retail_summary)
 
