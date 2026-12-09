@@ -207,7 +207,6 @@ st.divider()
 
 # ---------- Commodity price changes ----------
 st.header("Commodities with the Largest Price Increases")
-
 st.markdown("""
 Compare the percentage change between the first and latest
 available monthly median prices for each commodity and unit.
@@ -310,16 +309,32 @@ st.caption(
     "Data Analytics Portfolio | 2026"
 )
 from google.cloud import bigquery
+from google.oauth2 import service_account
 
-client = bigquery.Client(project="kenya-food-prices-analysis")
 
-query = """
-SELECT commodity, unit, ROUND(AVG(price), 2) AS avg_price
-FROM `kenya-food-prices-analysis.food_prices.market_prices`
-WHERE pricetype = 'Retail'
-GROUP BY commodity, unit
-ORDER BY avg_price DESC
-LIMIT 10
-"""
+@st.cache_resource
+def get_client():
+    creds = service_account.Credentials.from_service_account_info(
+        st.secrets["gcp_service_account"]
+    )
+    return bigquery.Client(
+        credentials=creds,
+        project="kenya-food-prices-analysis",
+    )
 
-df = client.query(query).to_dataframe()
+
+@st.cache_data
+def load_retail_summary():
+    query = """
+    SELECT commodity, unit, ROUND(AVG(price), 2) AS avg_price
+    FROM `kenya-food-prices-analysis.food_prices.market_prices`
+    WHERE pricetype = 'Retail'
+    GROUP BY commodity, unit
+    ORDER BY avg_price DESC
+    LIMIT 10
+    """
+    return get_client().query(query).to_dataframe()
+
+
+retail_summary = load_retail_summary()
+
